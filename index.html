@@ -1,0 +1,52 @@
+
+  const name=document.createElement("h3");
+  name.textContent="Elegant Fashion "+(index+1);
+  card.appendChild(img);
+  card.appendChild(name);
+
+  if(isStore){
+   const price=document.createElement("p");
+   price.className="price";
+   price.textContent="Rs. 3,200";
+   card.appendChild(price);
+
+   const order=document.createElement("a");
+   order.className="order";
+   order.href="https://wa.me/923135520648?text="+encodeURIComponent("Assalamualaikum, I want to order Elegant Fashion "+(index+1));
+   order.target="_blank";
+   order.textContent="Order on WhatsApp";
+   card.appendChild(order);
+  }
+
+  const upload=document.createElement("input");
+  upload.type="file";
+  upload.accept="image/*";
+  upload.className="upload";
+  upload.title="Select picture for temporary preview";
+  upload.addEventListener("change",function(){
+   const file=this.files[0];
+   if(file){
+    const reader=new FileReader();
+    reader.onload=function(e){img.src=e.target.result;};
+    reader.readAsDataURL(file);
+   }
+  });
+  card.appendChild(upload);
+  container.appendChild(card);
+ });
+}
+
+function showPage(pageId,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(pageId).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+makeCards("homeGrid",false);
+makeCards("storeGrid",true);
+</script>
+
+</body>
+</html>
